@@ -4518,7 +4518,7 @@ export default {
     async fetch(request, env) {
         const url = new URL(request.url);
         const pathname = url.pathname;
-        const host = url.hostname;
+        const host = url.hostname; if (host.endsWith('.pages.dev')) return new Response('Not Found', { status: 404 });
         const ua = requestUa(request);
         const method = request.method.toUpperCase();
 
